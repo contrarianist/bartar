@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>طرح پیشنهادی سامانه هوشمند رصد و مدیریت یکپارچه دارویی بیمارستان‌ها</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f3d5e;
+      --primary-light: #1a5b88;
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #059669;
+      --success-soft: #d1fae5;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Vazirmatn', 'Tahoma', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+      font-size: 15px;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      background: #eff6ff;
+      color: var(--primary);
+    }
+
+    .btn-print {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.2s;
+    }
+
+    .btn-print:hover {
+      background: var(--primary-light);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b2b44 0%, #0f3d5e 55%, #0d6e7a 100%);
+      color: white;
+      padding: 3.5rem 1.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      left: -60px;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      max-width: 850px;
+    }
+
+    .hero p {
+      font-size: 1.02rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 780px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 1.15rem;
+      color: #5eead4;
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-stat span {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+      scroll-margin-top: 85px;
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* Interactive Architecture Flow */
+    .flow-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .flow-node {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      text-align: center;
+    }
+
+    .flow-node:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .flow-node.active {
+      border-color: var(--primary);
+      background: #f0f9ff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .flow-step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-grid;
+      place-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .flow-node.active .flow-step-num {
+      background: var(--accent);
+    }
+
+    .flow-node h4 {
+      font-size: 0.96rem;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .flow-node p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .flow-detail-box {
+      background: linear-gradient(135deg, #f8fafc, #f0fdfa);
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 1.35rem 1.5rem;
+    }
+
+    .flow-detail-box h3 {
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .flow-detail-box ul {
+      margin-right: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .flow-detail-box li {
+      margin-bottom: 0.35rem;
+      font-size: 0.93rem;
+    }
+
+    /* Security Cards */
+    .sec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 1.25rem;
+      transition: transform 0.2s;
+    }
+
+    .sec-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .sec-card h4 {
+      color: var(--primary);
+      margin-bottom: 0.45rem;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sec-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.72rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .sec-card p {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+
+    /* Mapping Pipeline */
+    .pipeline-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .stage-card {
+      border-radius: 12px;
+      padding: 1.4rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .stage-pill {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .pill-auto { background: var(--success-soft); color: var(--success); }
+    .pill-hitl { background: var(--warning-soft); color: var(--warning); }
+
+    /* Interactive KPI Configurator */
+    .kpi-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+    }
+
+    .kpi-table th, .kpi-table td {
+      text-align: right;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .kpi-table th {
+      background: #f1f5f9;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .kpi-table tr:hover td {
+      background: #f8fafc;
+    }
+
+    .config-sandbox {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.1rem;
+      margin-top: 0.9rem;
+    }
+
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .slider-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .config-live-summary {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      background: white;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    /* Interactive ABC-VED Matrix */
+    .matrix-container {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 850px) {
+      .matrix-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: 70px repeat(3, 1fr);
+      gap: 0.55rem;
+      text-align: center;
+    }
+
+    .matrix-head {
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--primary);
+      padding: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f1f5f9;
+      border-radius: 8px;
+    }
+
+    .matrix-cell {
+      padding: 1rem 0.5rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 1rem;
+      border: 2px solid transparent;
+      transition: all 0.18s;
+    }
+
+    .matrix-cell span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      margin-top: 0.2rem;
+    }
+
+    .cat-1 { background: #fee2e2; color: #991b1b; }
+    .cat-2 { background: #fef3c7; color: #92400e; }
+    .cat-3 { background: #dcfce7; color: #166534; }
+
+    .matrix-cell:hover, .matrix-cell.selected {
+      transform: scale(1.03);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .matrix-info {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.3rem;
+    }
+
+    .ved-draft-banner {
+      margin-top: 1.25rem;
+      background: linear-gradient(135deg, #ecfeff, #f0fdfa);
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 1.15rem 1.35rem;
+    }
+
+    /* Smart Redistribution Simulator */
+    .sim-controls {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .sim-btn {
+      padding: 0.55rem 1.1rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: white;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sim-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .sim-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .sim-box {
+      background: white;
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .sim-box h5 {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .sim-box strong {
+      font-size: 1.05rem;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .sim-result {
+      background: linear-gradient(135deg, #065f46, #0d9488);
+      color: white;
+      padding: 1.1rem;
+      border-radius: 10px;
+    }
+
+    .sim-result small {
+      display: block;
+      opacity: 0.85;
+      font-size: 0.8rem;
+    }
+
+    .sim-result strong {
+      font-size: 1.15rem;
+      display: block;
+      margin: 0.25rem 0;
+    }
+
+    /* Infrastructure Cost Section */
+    .billing-toggle {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 0.25rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .billing-toggle button {
+      border: none;
+      background: transparent;
+      padding: 0.5rem 1.2rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .billing-toggle button.active {
+      background: white;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .price-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .price-card.recommended {
+      border: 2px solid var(--accent);
+      background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 35%);
+    }
+
+    .rec-badge {
+      position: absolute;
+      top: -12px;
+      left: 16px;
+      background: var(--accent);
+      color: white;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .tier-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .price-card h3 {
+      font-size: 1.12rem;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .price-amount {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      padding: 0.65rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.9rem;
+    }
+
+    .price-amount small {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .price-features {
+      list-style: none;
+      margin-bottom: 1rem;
+    }
+
+    .price-features li {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+      padding-right: 1.2rem;
+      position: relative;
+    }
+
+    .price-features li::before {
+      content: "✓";
+      position: absolute;
+      right: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .tier-fit {
+      font-size: 0.82rem;
+      background: #f1f5f9;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .aux-cost-note {
+      margin-top: 1.25rem;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      font-size: 0.89rem;
+      color: #78350f;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: rgba(255, 255, 255, 0.85);
+      text-align: center;
+      padding: 1.75rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    /* Print Styles */
+    @media print {
+      .navbar, .btn-print, .billing-toggle, .sim-controls {
+        display: none !important;
+      }
+      body {
+        background: white;
+        font-size: 12px;
+      }
+      .hero {
+        background: #0f3d5e !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 1.5rem;
+      }
+      .card, .price-card, .sec-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-icon">Rx</div>
+        <span>سامانه یکپارچه رصد دارویی بیمارستان‌ها</span>
+      </div>
+      <div class="nav-links">
+        <a href="#overview">خلاصه اجرایی</a>
+        <a href="#architecture">معماری و جریان داده</a>
+        <a href="#security">امنیت اطلاعات</a>
+        <a href="#standardization">استانداردسازی دارو</a>
+        <a href="#kpis">داشبورد و KPI</a>
+        <a href="#abc-ved">ماتریس ABC-VED</a>
+        <a href="#redistribution">جابه‌جایی هوشمند</a>
+        <a href="#infrastructure">برآورد زیرساخت</a>
+      </div>
+      <button class="btn-print" onclick="window.print()">چاپ / ذخیره PDF</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="overview">
+    <div class="hero-inner">
+      <div class="badge-top">سند طرح پیشنهادی جهت بررسی و تایید مدیریت • ویژه معاونت غذا و دارو و ستاد</div>
+      <h1>سامانه هوشمند تجمیع، پایش و مدیریت یکپارچه دارویی بیمارستان‌ها</h1>
+      <p>
+        طراحی یک زیرساخت سبک، امن و ماژولار برای استخراج خودکار اطلاعات از نرم‌افزارهای متنوع داروخانه‌های بیمارستانی، یکپارچه‌سازی در سرور مرکزی داخل کشور و ارائه داشبورد تحلیلی جهت تصمیم‌سازی لحظه‌ای، کنترل هزینه‌ها و جلوگیری از ضایعات انقضا.
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>صفر فشار روی داروخانه</strong>
+          <span>خواندن بدون قفل و زمان‌بندی‌شده؛ بدون اختلال در نسخه‌پیچی</span>
+        </div>
+        <div class="hero-stat">
+          <strong>ارتباط امن یک‌طرفه</strong>
+          <span>عدم نیاز به باز کردن پورت ورودی در بیمارستان و ناشناس‌سازی کامل بیمار</span>
+        </div>
+        <div class="hero-stat">
+          <strong>سازگار با شبکه ملی</strong>
+          <span>عملکرد پایدار در بستر داخلی و حفظ کامل داده‌ها هنگام قطعی شبکه</span>
+        </div>
+        <div class="hero-stat">
+          <strong>مدیریت هوشمند ضایعات</strong>
+          <span>شناسایی خودکار داروهای نزدیک به انقضا و پیشنهاد جابه‌جایی بین مراکز</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. Interactive Architecture -->
+    <section id="architecture">
+      <div class="section-header">
+        <span class="section-tag">بخش اول • معماری اجرایی</span>
+        <h2>معماری سیستم و نحوه جریان داده (تعاملی)</h2>
+        <p>روی هر مرحله کلیک کنید تا جزئیات فنی، تاب‌آوری و مزایای اجرایی آن نمایش داده شود.</p>
+      </div>
+
+      <div class="flow-wrapper" id="flowNodes">
+        <div class="flow-node active" data-step="0">
+          <div class="flow-step-num">۱</div>
+          <h4>رابط سبک داروخانه (Agent)</h4>
+          <p>نصب ۵ دقیقه‌ای و ماژولار</p>
+        </div>
+        <div class="flow-node" data-step="1">
+          <div class="flow-step-num">۲</div>
+          <h4>استخراج بدون فشار</h4>
+          <p>افزایشی و بدون قفل جداول</p>
+        </div>
+        <div class="flow-node" data-step="2">
+          <div class="flow-step-num">۳</div>
+          <h4>صف محلی و ارسال امن</h4>
+          <p>تاب‌آور در برابر قطعی شبکه</p>
+        </div>
+        <div class="flow-node" data-step="3">
+          <div class="flow-step-num">۴</div>
+          <h4>پردازش و استانداردسازی</h4>
+          <p>تطبیق کد ژنریک / IRC</p>
+        </div>
+        <div class="flow-node" data-step="4">
+          <div class="flow-step-num">۵</div>
+          <h4>داشبورد اختصاصی ستاد</h4>
+          <p>گزارش‌گیری و هشدار هوشمند</p>
+        </div>
+      </div>
+
+      <div class="flow-detail-box" id="flowDetail">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 2. Security Protocol -->
+    <section id="security">
+      <div class="section-header">
+        <span class="section-tag">بخش دوم • امنیت و محرمانگی</span>
+        <h2>پروتکل امنیتی ۵ لایه (استاندارد سازمانی)</h2>
+        <p>طراحی‌شده برای حفظ کامل حریم خصوصی بیماران، امنیت شبکه بیمارستان‌ها و انطباق با سیاست‌های امنیت اطلاعات.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="sec-card">
+          <h4>ارتباط کاملاً یک‌طرفه <span class="sec-badge">Outbound-Only</span></h4>
+          <p>نرم‌افزار رابط صرفاً از داخل داروخانه به سمت سرور مرکزی داده ارسال می‌کند. هیچ پورت ورودی روی سرور بیمارستان باز نمی‌شود؛ بنابراین امکان نفوذ از بیرون به شبکه بیمارستان به صفر می‌رسد.</p>
+        </div>
+        <div class="sec-card">
+          <h4>احراز هویت دوطرفه <span class="sec-badge">mTLS 1.3</span></h4>
+          <p>برای هر بیمارستان یک گواهی دیجیتال اختصاصی صادر می‌شود. سرور مرکزی فقط بسته‌هایی را می‌پذیرد که دارای گواهی معتبر و امضاشده سازمان باشند.</p>
+        </div>
+        <div class="sec-card">
+          <h4>ناشناس‌سازی در مبدأ <span class="sec-badge">Zero PII/PHI</span></h4>
+          <p>هیچ‌گونه اطلاعات هویتی بیمار (نام، کدملی، شماره تماس) یا پزشک از بیمارستان خارج نمی‌شود. صرفاً داده‌های آماری دارو، تعداد، قیمت، تاریخ، نوع بیمه و نوع پرداخت ارسال می‌گردد.</p>
+        </div>
+        <div class="sec-card">
+          <h4>تضمین سلامت داده <span class="sec-badge">HMAC-SHA256</span></h4>
+          <p>تمامی بسته‌های اطلاعاتی علاوه بر رمزنگاری کانال انتقال، به‌صورت دیجیتالی امضا و فشرده می‌شوند تا در مسیر انتقال غیرقابل دستکاری باشند.</p>
+        </div>
+        <div class="sec-card">
+          <h4>سطوح دسترسی و ممیزی <span class="sec-badge">RBAC & Audit</span></h4>
+          <p>هر مدیر صرفاً به مراکز و ماژول‌های مجاز خود دسترسی دارد و تمامی ورودها، گزارش‌گیری‌ها و تغییرات تنظیمات در لاگ غیرقابل تغییر ثبت می‌شود.</p>
+        </div>
+        <div class="sec-card">
+          <h4>استقلال در شبکه ملی <span class="sec-badge">Domestic Cloud</span></h4>
+          <p>میزبانی سرور مرکزی کاملاً در داخل کشور انجام می‌شود. قطعی یا محدودیت اینترنت بین‌الملل هیچ اختلالی در عملکرد سامانه ایجاد نخواهد کرد.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Drug Standardization -->
+    <section id="standardization">
+      <div class="section-header">
+        <span class="section-tag">بخش سوم • یکپارچه‌سازی داده‌ها</span>
+        <h2>موتور استانداردسازی دو مرحله‌ای با نظارت انسانی</h2>
+        <p>رفع مشکل تفاوت نام‌گذاری داروها در بیمارستان‌های مختلف برای امکان‌پذیر شدن مقایسه دقیق مراکز و تجمیع آمار.</p>
+      </div>
+
+      <div class="pipeline-box">
+        <div class="stage-card">
+          <span class="stage-pill pill-auto">مرحله اول: تطبیق خودکار قطعی (۷۵٪ تا ۸۰٪ اقلام)</span>
+          <h3 style="color: var(--primary); margin-bottom: 0.5rem;">استفاده از کدهای استاندارد رسمی</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">
+            نرم‌افزار رابط در گام نخست کدهای رسمی <strong>IRC</strong>، <strong>کد ژنریک</strong> و <strong>GTIN (بارکد)</strong> را که به دلیل الزام اتصال به سامانه تیتک در نرم‌افزار داروخانه موجود است استخراج می‌کند. این اقلام بدون نیاز به دخالت انسانی و با دقت ۱۰۰٪ به فهرست مرجع متصل می‌شوند.
+          </p>
+        </div>
+        <div class="stage-card">
+          <span class="stage-pill pill-hitl">مرحله دوم: پیشنهاد هوشمند + تایید کارشناس (۲۰٪ تا ۲۵٪ اقلام)</span>
+          <h3 style="color: var(--primary); margin-bottom: 0.5rem;">حذف خطای تطبیق با نظارت انسانی</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">
+            برای اقلام فاقد کد رسمی (برخی مکمل‌ها یا ثبت‌های دستی)، موتور هوشمند نام، دوز و شکل دارویی را تحلیل کرده و <strong>۳ پیشنهاد برتر</strong> را به کارشناس دارویی نمایش می‌دهد. کارشناس تنها یک‌بار با یک کلیک نگاشت را تایید می‌کند و از آن لحظه به بعد، آن قلم برای همیشه به‌صورت خودکار شناسایی می‌شود.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Executive Dashboard & Dynamic KPIs -->
+    <section id="kpis">
+      <div class="section-header">
+        <span class="section-tag">بخش چهارم • داشبورد مدیریتی و شاخص‌ها</span>
+        <h2>شاخص‌های کلیدی عملکرد (KPI) و پنل تنظیمات پویا</h2>
+        <p>پوشش کامل ماژول‌های موجودی انبار، خرید، فروش، تفکیک موجودی فیزیکی و ریالی، نوع بیمه و مقایسه مراکز؛ همراه با قابلیت تنظیم آستانه‌ها توسط مدیر ستاد.</p>
+      </div>
+
+      <div class="card">
+        <div style="overflow-x: auto;">
+          <table class="kpi-table">
+            <thead>
+              <tr>
+                <th>حوزه مدیریتی</th>
+                <th>شاخص کلیدی (KPI)</th>
+                <th>ارزش تصمیم‌سازی برای مدیران</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>موجودی انبار</strong></td>
+                <td>روزهای پوشش موجودی (DOH)</td>
+                <td>پیش‌بینی دقیق اینکه موجودی فعلی هر دارو در هر بیمارستان با نرخ مصرف فعلی تا چند روز پاسخگوست.</td>
+              </tr>
+              <tr>
+                <td><strong>موجودی انبار</strong></td>
+                <td>نرخ کسری (Stockout Rate)</td>
+                <td>پایش لحظه‌ای درصد داروهای حیاتی و ضروری که موجودی آن‌ها در مراکز به صفر رسیده است.</td>
+              </tr>
+              <tr>
+                <td><strong>کنترل ضایعات</strong></td>
+                <td>ارزش در معرض انقضا</td>
+                <td>محاسبه ارزش ریالی داروهایی که کمتر از بازه تعیین‌شده به تاریخ انقضای آن‌ها باقی مانده است.</td>
+              </tr>
+              <tr>
+                <td><strong>سرمایه در گردش</strong></td>
+                <td>نسبت کالای راکد (Dead Stock)</td>
+                <td>شناسایی داروهایی که در بازه مشخص هیچ فروشی نداشته‌اند و سرمایه مرکز را قفل کرده‌اند.</td>
+              </tr>
+              <tr>
+                <td><strong>خرید و مالی</strong></td>
+                <td>انحراف قیمت خرید بین مراکز</td>
+                <td>مقایسه قیمت خرید یک داروی یکسان در بیمارستان‌های مختلف برای کشف خریدهای گران‌تر از عرف.</td>
+              </tr>
+              <tr>
+                <td><strong>فروش و بیمه‌ها</strong></td>
+                <td>تفکیک مطالبات بیمه‌ای و فروش آزاد</td>
+                <td>نمایش سهم فروش به تفکیک سازمان‌های بیمه‌گر (تامین اجتماعی، سلامت، نیروهای مسلح) و نوع پرداخت.</td>
+              </tr>
+              <tr>
+                <td><strong>بهره‌وری</strong></td>
+                <td>نرخ گردش کالا (Inventory Turnover)</td>
+                <td>سنجش سرعت تبدیل موجودی انبار به فروش و مقایسه بهره‌وری داروخانه‌های زیرمجموعه.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Dynamic Config Preview -->
+        <div class="config-sandbox">
+          <h4 style="color: var(--primary); margin-bottom: 0.25rem;">پیش‌نمایش تعاملی پنل تنظیمات پویا (قابل تغییر توسط مدیر بدون نیاز به برنامه‌نویس)</h4>
+          <p style="font-size: 0.84rem; color: var(--text-muted);">اسلایدرها را جابه‌جا کنید تا ببینید سیاست‌های هشداردهی داشبورد چگونه به‌صورت لحظه‌ای قابل تنظیم هستند:</p>
+          <div class="sliders-grid">
+            <div class="slider-item">
+              <label><span>آستانه کالای راکد:</span> <span id="valDead">۹۰ روز</span></label>
+              <input type="range" id="rngDead" min="30" max="180" step="15" value="90">
+            </div>
+            <div class="slider-item">
+              <label><span>هشدار قرمز انقضا:</span> <span id="valExp">۳ ماه</span></label>
+              <input type="range" id="rngExp" min="1" max="9" step="1" value="3">
+            </div>
+            <div class="slider-item">
+              <label><span>حداقل پوشش موجودی (DOH):</span> <span id="valDoh">۱۵ روز</span></label>
+              <input type="range" id="rngDoh" min="5" max="45" step="5" value="15">
+            </div>
+            <div class="slider-item">
+              <label><span>سهم بودجه گروه A (ABC):</span> <span id="valAbc">۷۵٪</span></label>
+              <input type="range" id="rngAbc" min="60" max="85" step="5" value="75">
+            </div>
+          </div>
+          <div class="config-live-summary" id="configSummary"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive ABC-VED Matrix -->
+    <section id="abc-ved">
+      <div class="section-header">
+        <span class="section-tag">بخش پنجم • تحلیل استراتژیک</span>
+        <h2>ماتریس ترکیبی ABC-VED و پیش‌نویس هوشمند</h2>
+        <p>ترکیب ارزش ریالی (ABC) با اهمیت حیاتی درمانی (VED) برای تمرکز دقیق مدیران بر داروهای کلیدی. روی هر خانه کلیک کنید:</p>
+      </div>
+
+      <div class="card">
+        <div class="matrix-container">
+          <div class="matrix-grid" id="abcVedGrid">
+            <div class="matrix-head">ماتریس</div>
+            <div class="matrix-head">V (حیاتی)</div>
+            <div class="matrix-head">E (ضروری)</div>
+            <div class="matrix-head">D (مطلوب)</div>
+
+            <div class="matrix-head">A (گران)</div>
+            <div class="matrix-cell cat-1 selected" data-code="AV">AV<span>دسته ۱</span></div>
+            <div class="matrix-cell cat-1" data-code="AE">AE<span>دسته ۱</span></div>
+            <div class="matrix-cell cat-1" data-code="AD">AD<span>دسته ۱</span></div>
+
+            <div class="matrix-head">B (متوسط)</div>
+            <div class="matrix-cell cat-1" data-code="BV">BV<span>دسته ۱</span></div>
+            <div class="matrix-cell cat-2" data-code="BE">BE<span>دسته ۲</span></div>
+            <div class="matrix-cell cat-2" data-code="BD">BD<span>دسته ۲</span></div>
+
+            <div class="matrix-head">C (ارزان)</div>
+            <div class="matrix-cell cat-1" data-code="CV">CV<span>دسته ۱</span></div>
+            <div class="matrix-cell cat-2" data-code="CE">CE<span>دسته ۲</span></div>
+            <div class="matrix-cell cat-3" data-code="CD">CD<span>دسته ۳</span></div>
+          </div>
+
+          <div class="matrix-info" id="matrixInfo">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="ved-draft-banner">
+          <strong style="color: var(--primary); display: block; margin-bottom: 0.3rem;">راه‌حل تسریع اجرا: پیش‌نویس هوشمند VED جهت تایید سریع معاونت</strong>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">
+            برای جلوگیری از توقف پروژه در انتظار تشکیل کمیته‌های طولانی، فهرست رسمی دارویی کشور با تطبیق بر فهرست داروهای ضروری سازمان بهداشت جهانی (WHO EML) به‌صورت پیش‌فرض در سه گروه V، E و D دسته‌بندی شده و در پنل «بازبینی و تایید سریع» قرار می‌گیرد. کارشناسان معاونت تنها موارد اختلافی را اصلاح و کل لیست را در کمترین زمان تایید می‌کنند.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Smart Redistribution Engine -->
+    <section id="redistribution">
+      <div class="section-header">
+        <span class="section-tag">بخش ششم • موتور کاهش ضایعات</span>
+        <h2>سیستم هوشمند پیشنهاد جابه‌جایی دارو (با لحاظ فصلی‌بودن)</h2>
+        <p>الگوریتم هوشمند با در نظر گرفتن <strong>ضریب فصلی</strong>، <strong>روند مصرف هفته‌های اخیر (WMA)</strong>، <strong>فاصله جغرافیایی</strong> و <strong>تخصص بیمارستان</strong>، حواله‌های پیشنهادی انتقال را تولید می‌کند.</p>
+      </div>
+
+      <div class="card">
+        <div class="sim-controls" id="simControls">
+          <button class="sim-btn active" data-case="0">سناریو ۱: آنتی‌بیوتیک تزریقی (پیک زمستانی)</button>
+          <button class="sim-btn" data-case="1">سناریو ۲: داروی قلبی تخصصی</button>
+          <button class="sim-btn" data-case="2">سناریو ۳: سرم و اقلام پرمصرف تابستانی</button>
+        </div>
+
+        <div class="sim-card" id="simOutput">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Infrastructure Cost Estimate -->
+    <section id="infrastructure">
+      <div class="section-header">
+        <span class="section-tag">بخش هفتم • برآورد مالی زیرساخت</span>
+        <h2>برآورد هزینه زیرساخت (از ارزان‌ترین تا گران‌ترین گزینه)</h2>
+        <p>
+          برآورد زیر <strong>صرفاً شامل هزینه‌های زیرساخت سخت‌افزاری و میزبانی در دیتاسنترهای داخل کشور</strong> (بر اساس تعرفه‌های روز ارائه‌دهندگان معتبر ایران در سال ۱۴۰۵) بوده و هزینه‌های نیروی انسانی و تولید نرم‌افزار در آن لحاظ نشده است.
+        </p>
+      </div>
+
+      <div class="billing-toggle" id="billingToggle">
+        <button class="active" data-period="monthly">نمایش برآورد ماهانه</button>
+        <button data-period="yearly">نمایش برآورد سالانه</button>
+      </div>
+
+      <div class="pricing-grid" id="pricingGrid">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="aux-cost-note">
+        <strong>هزینه‌های جانبی زیرساخت (مشترک در گزینه‌های ابری و اختصاصی):</strong>
+        <ul style="margin-right: 1.25rem; margin-top: 0.35rem;">
+          <li><strong>فضای پشتیبان‌گیری جداگانه (Off-site Backup):</strong> حدود ۵۰۰ هزار تا ۲ میلیون تومان در ماه بسته به حجم آرشیو سالانه.</li>
+          <li><strong>دامنه داخلی (.ir) و گواهی‌های امنیتی mTLS:</strong> هزینه بسیار ناچیز (در صورت استفاده از مرجع صدور گواهی اختصاصی سازمان، هزینه گواهی mTLS رایگان خواهد بود).</li>
+          <li><strong>مالیات بر ارزش افزوده (۱۰٪):</strong> در تعرفه‌های رسمی دیتاسنترهای داخلی جداگانه محاسبه می‌شود.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    سند طرح پیشنهادی سامانه یکپارچه رصد و مدیریت دارویی بیمارستان‌ها • آماده جهت بررسی و تصمیم‌گیری مدیریت
+  </footer>
+
+  <script>
+    // 1. Interactive Architecture Data
+    const flowSteps = [
+      {
+        title: "۱. نرم‌افزار رابط سبک و پلاگین‌محور (Data Collector Agent)",
+        desc: "نصب سریع و یک‌باره روی سرور داروخانه بدون نیاز به تغییر در نرم‌افزار فعلی بیمارستان.",
+        points: [
+          "ساختار ماژولار (Adapter/Plugin) برای پشتیبانی از نرم‌افزارهای مختلف داروخانه (تیراژه، پیام، شفا، آریا، رایا و...)",
+          "اجرا به‌صورت سرویس پس‌زمینه ویندوز (Windows Service) با مصرف ناچیز رم و پردازنده",
+          "نصب سریع و یک‌باره با قابلیت به‌روزرسانی خودکار از راه دور (Auto-Update) بدون نیاز به مراجعه مجدد حضوری"
+        ]
+      },
+      {
+        title: "۲. استخراج هوشمند بدون ایجاد فشار روی داروخانه",
+        desc: "تضمین اینکه سرعت نسخه‌پیچی و پذیرش بیمار در ساعات شلوغی حتی یک ثانیه هم کاهش نمی‌یابد.",
+        points: [
+          "دسترسی صرفاً خواندنی (Read-Only) به دیتابیس داروخانه",
+          "اجرای کوئری‌های بدون قفل (Non-Blocking / NOLOCK) جهت جلوگیری از تداخل با ثبت نسخه‌ها",
+          "استخراج افزایشی (Incremental) یعنی ارسال صرفاً رکوردهای جدید و تغییریافته در دسته‌های کوچک",
+          "زمان‌بندی هوشمند: ارسال آمارهای سنگین انبار و انقضا در ساعات بامداد (۲ تا ۵ صبح)"
+        ]
+      },
+      {
+        title: "۳. صف محلی (Store & Forward) و ارسال امن در شبکه داخلی",
+        desc: "عملکرد پایدار حتی در صورت قطعی شبکه داخلی، قطعی برق یا محدودیت اینترنت بین‌الملل.",
+        points: [
+          "ذخیره‌سازی موقت داده‌ها در دیتابیس محلی سبک در زمان قطعی ارتباط و ارسال خودکار پس از وصل شدن",
+          "ارتباط یک‌طرفه (Outbound-Only) روی پروتکل رمزنگاری‌شده mTLS 1.3 بدون باز کردن پورت ورودی",
+          "پایش خودکار سلامت سرویس (Heartbeat) و ارسال هشدار فوری در صورت قطع شدن ارتباط یک مرکز بیش از ۲ ساعت"
+        ]
+      },
+      {
+        title: "۴. سرور مرکزی و موتور استانداردسازی دو مرحله‌ای",
+        desc: "تبدیل داده‌های پراکنده بیمارستان‌ها به یک زبان واحد و قابل مقایسه در سطح ستاد.",
+        points: [
+          "مرحله اول (۷۵ تا ۸۰٪): نگاشت کاملاً خودکار بر اساس کد رسمی IRC، کد ژنریک و GTIN",
+          "مرحله دوم (۲۰ تا ۲۵٪): پیشنهاد هوشمند ۳ گزینه برتر برای اقلام فاقد کد و تایید دائمی با یک کلیک کارشناس",
+          "ذخیره‌سازی پارتیشن‌بندی‌شده در دیتابیس مرکزی برای سرعت بالای گزارش‌گیری در بازه‌های چندساله"
+        ]
+      },
+      {
+        title: "۵. داشبورد اختصاصی ستاد و موتور تصمیم‌یار",
+        desc: "محیط مدیریتی شفاف، سریع و قابل سفارشی‌سازی ویژه معاونت غذا و دارو و مدیران ارشد.",
+        points: [
+          "پوشش کامل ماژول‌های موجودی انبار، خرید، فروش، تفکیک موجودی فیزیکی/ریالی، مطالبات بیمه‌ای و مقایسه مراکز",
+          "ماتریس تحلیلی ABC-VED با پیش‌نویس آماده و پنل تنظیم پویا برای تمامی شاخص‌ها (KPI)",
+          "موتور هوشمند پیشنهاد جابه‌جایی داروهای نزدیک به انقضا با در نظر گرفتن فصلی‌بودن مصرف"
+        ]
+      }
+    ];
+
+    const flowNodes = document.querySelectorAll('.flow-node');
+    const flowDetail = document.getElementById('flowDetail');
+
+    function renderFlow(index) {
+      const item = flowSteps[index];
+      flowNodes.forEach((n, i) => n.classList.toggle('active', i === index));
+      flowDetail.innerHTML = `
+        <h3>${item.title}</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">${item.desc}</p>
+        <ul>${item.points.map(p => `<li>${p}</li>`).join('')}</ul>
+      `;
+    }
+
+    flowNodes.forEach(node => {
+      node.addEventListener('click', () => renderFlow(Number(node.dataset.step)));
+    });
+    renderFlow(0);
+
+    // 2. Interactive KPI Configurator
+    const rngDead = document.getElementById('rngDead');
+    const rngExp = document.getElementById('rngExp');
+    const rngDoh = document.getElementById('rngDoh');
+    const rngAbc = document.getElementById('rngAbc');
+    const configSummary = document.getElementById('configSummary');
+
+    function updateConfigPreview() {
+      const dead = rngDead.value;
+      const exp = rngExp.value;
+      const doh = rngDoh.value;
+      const abc = rngAbc.value;
+      document.getElementById('valDead').textContent = `${dead} روز`;
+      document.getElementById('valExp').textContent = `${exp} ماه`;
+      document.getElementById('valDoh').textContent = `${doh} روز`;
+      document.getElementById('valAbc').textContent = `${abc}٪`;
+
+      configSummary.innerHTML = `
+        <strong>سیاست فعال داشبورد:</strong>
+        هر دارویی که بیش از <strong>${dead} روز</strong> فروشی نداشته باشد «راکد» محسوب می‌شود؛
+        موجودی‌های با کمتر از <strong>${exp} ماه</strong> انقضا وارد وضعیت هشدار قرمز می‌شوند؛
+        مراکزی که پوشش موجودی آن‌ها به زیر <strong>${doh} روز</strong> برسد در اولویت تامین قرار می‌گیرند و
+        اقلام تشکیل‌دهنده <strong>${abc}٪</strong> بودجه مصرفی در گروه A دسته‌بندی خواهند شد.
+      `;
+    }
+
+    [rngDead, rngExp, rngDoh, rngAbc].forEach(el => el.addEventListener('input', updateConfigPreview));
+    updateConfigPreview();
+
+    // 3. Interactive ABC-VED Matrix
+    const matrixData = {
+      AV: { cat: "دسته اول (اولویت بحرانی)", color: "#991b1b", desc: "داروهای بسیار گران و حیاتی (مانند داروهای خاص، بیولوژیک و احیای گران‌قیمت).", policy: "کنترل مستقیم ستاد، رصد روزانه موجودی، تعیین موجودی اطمینان (Safety Stock) دقیق و خرید متمرکز." },
+      AE: { cat: "دسته اول (اولویت بحرانی)", color: "#991b1b", desc: "داروهای پرهزینه و ضروری که بخش بزرگی از بودجه بیمارستان را مصرف می‌کنند.", policy: "پایش مستمر قیمت خرید بین مراکز، کنترل دقیق مصرف و جلوگیری از انباشت غیرضروری." },
+      AD: { cat: "دسته اول (اولویت بحرانی - مالی)", color: "#991b1b", desc: "اقلام گران‌قیمت اما با اولویت درمانی پایین‌تر.", policy: "بررسی دقیق توجیه خرید و جلوگیری از قفل شدن بودجه در اقلام غیرضروری گران." },
+      BV: { cat: "دسته اول (اولویت بحرانی)", color: "#991b1b", desc: "داروهای حیاتی با هزینه متوسط.", policy: "تضمین عدم کسری (Zero Stockout) در تمام مراکز و اولویت بالا در جابه‌جایی بین بیمارستان‌ها." },
+      CV: { cat: "دسته اول (اولویت بحرانی - درمانی)", color: "#991b1b", desc: "داروهای ارزان‌قیمت اما حیاتی برای نجات جان بیمار (مانند اپی‌نفرین یا سرم‌های پایه).", policy: "نگهداری موجودی اطمینان بالا؛ زیرا هزینه انبارداری ناچیز است اما نبود آن‌ها خطر جانی دارد." },
+      BE: { cat: "دسته دوم (اولویت متوسط)", color: "#92400e", desc: "داروهای ضروری با هزینه متوسط (بدنه اصلی نسخه‌پیچی بیمارستان).", policy: "مدیریت در سطح مسئول فنی داروخانه بیمارستان و سفارش‌دهی دوره‌ای استاندارد." },
+      BD: { cat: "دسته دوم (اولویت متوسط)", color: "#92400e", desc: "اقلام مطلوب با هزینه متوسط.", policy: "کنترل دوره‌ای برای جلوگیری از تبدیل شدن به کالای راکد." },
+      CE: { cat: "دسته دوم (اولویت متوسط)", color: "#92400e", desc: "داروهای ضروری و ارزان‌قیمت.", policy: "سفارش‌دهی در بازه‌های بلندمدت‌تر (مثلاً فصلی) جهت کاهش هزینه‌های اداری خرید." },
+      CD: { cat: "دسته سوم (اولویت پایین)", color: "#166534", desc: "اقلام ارزان و غیرحیاتی (مانند برخی مکمل‌ها).", policy: "کنترل حداقلی، تمرکز بر جلوگیری از رسوب سرمایه و انقضا در انبار." }
+    };
+
+    const matrixCells = document.querySelectorAll('.matrix-cell');
+    const matrixInfo = document.getElementById('matrixInfo');
+
+    function renderMatrixInfo(code) {
+      const d = matrixData[code];
+      matrixCells.forEach(c => c.classList.toggle('selected', c.dataset.code === code));
+      matrixInfo.innerHTML = `
+        <span style="display:inline-block; padding:0.25rem 0.7rem; border-radius:999px; background:#f1f5f9; color:${d.color}; font-weight:800; font-size:0.82rem; margin-bottom:0.6rem;">گروه ${code} • ${d.cat}</span>
+        <h4 style="color: var(--primary); margin-bottom: 0.45rem;">ماهیت اقلام این گروه</h4>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.9rem;">${d.desc}</p>
+        <h4 style="color: var(--primary); margin-bottom: 0.35rem;">سیاست مدیریتی پیشنهادی</h4>
+        <p style="font-size: 0.9rem; color: var(--text);">${d.policy}</p>
+      `;
+    }
+
+    matrixCells.forEach(c => c.addEventListener('click', () => renderMatrixInfo(c.dataset.code)));
+    renderMatrixInfo('AV');
+
+    // 4. Smart Redistribution Simulator
+    const simCases = [
+      {
+        donor: "بیمارستان الف (عمومی)",
+        donorMeta: "موجودی: ۴۲۰ ویال • انقضا: ۷۵ روز دیگر • مصرف تعدیل‌شده: ۲ عدد/روز",
+        recipient: "بیمارستان ب (اطفال و عفونی - فاصله ۱۲ کیلومتر)",
+        recipientMeta: "پوشش موجودی فعلی: ۶ روز • ضریب فصلی زمستان: ×۱.۶۵ • نیاز ماهانه: ۳۱۰ عدد",
+        action: "پیشنهاد انتقال ۲۵۰ ویال",
+        saving: "جلوگیری از ۶۸ میلیون تومان ضایعات انقضا + رفع کسری بحرانی"
+      },
+      {
+        donor: "بیمارستان ج (جراحی عمومی)",
+        donorMeta: "موجودی: ۱۸۰ آمپول قلبی • انقضا: ۶۰ روز دیگر • وضعیت: راکد در ۴۵ روز اخیر",
+        recipient: "مرکز تخصصی قلب (فاصله ۸ کیلومتر)",
+        recipientMeta: "تطابق تخصصی: ۱۰۰٪ • پوشش موجودی فعلی: ۹ روز • مصرف روزانه: ۵ عدد",
+        action: "پیشنهاد انتقال ۱۵۰ آمپول",
+        saving: "جلوگیری از ۱۱۲ میلیون تومان ضایعات + تخصیص به مرکز تخصصی مرتبط"
+      },
+      {
+        donor: "بیمارستان د (تخصصی زنان)",
+        donorMeta: "موجودی مازاد: ۱,۲۰۰ عدد سرم • انقضا: ۹۰ روز دیگر",
+        recipient: "مرکز تروما و اورژانس (فاصله ۱۵ کیلومتر)",
+        recipientMeta: "ضریب فصلی تابستان: ×۱.۴۰ • پوشش موجودی فعلی: ۴ روز",
+        action: "پیشنهاد انتقال ۸۰۰ عدد سرم",
+        saving: "جلوگیری از توقف پذیرش اورژانس و کاهش ۲۴ میلیون تومان زیان"
+      }
+    ];
+
+    const simBtns = document.querySelectorAll('.sim-btn');
+    const simOutput = document.getElementById('simOutput');
+
+    function renderSim(idx) {
+      const c = simCases[idx];
+      simBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
+      simOutput.innerHTML = `
+        <div class="sim-box">
+          <h5>مرکز اهداکننده (در معرض ضایعات)</h5>
+          <strong>${c.donor}</strong>
+          <p style="font-size:0.84rem; color:var(--text-muted);">${c.donorMeta}</p>
+        </div>
+        <div class="sim-box">
+          <h5>مرکز گیرنده (نیازمند و هم‌تخصص)</h5>
+          <strong>${c.recipient}</strong>
+          <p style="font-size:0.84rem; color:var(--text-muted);">${c.recipientMeta}</p>
+        </div>
+        <div class="sim-result">
+          <small>خروجی موتور هوشمند (آماده تایید مدیر)</small>
+          <strong>${c.action}</strong>
+          <p style="font-size:0.84rem; opacity:0.95;">${c.saving}</p>
+        </div>
+      `;
+    }
+
+    simBtns.forEach(b => b.addEventListener('click', () => renderSim(Number(b.dataset.case))));
+    renderSim(0);
+
+    // 5. Infrastructure Pricing Data (Based on current Iran market rates)
+    const pricingTiers = [
+      {
+        label: "سطح ۱ • ارزان‌ترین گزینه",
+        title: "سرور مجازی ابری ایران (اقتصادی)",
+        monthly: "۱.۲ تا ۴.۲ میلیون تومان",
+        yearly: "۱۵ تا ۵۰ میلیون تومان",
+        unitMonthly: "در ماه (اجاره ابری)",
+        unitYearly: "در سال (اجاره ابری)",
+        recommended: false,
+        features: [
+          "۴ هسته پردازشی (vCPU) و ۴ تا ۸ گیگابایت رم",
+          "۸۰ تا ۱۰۰ گیگابایت حافظه SSD/NVMe",
+          "آی‌پی اختصاصی ایران و ترافیک داخلی",
+          "میزبانی در دیتاسنترهای معتبر داخلی (پارس‌پک / ایران‌سرور / سپنتا)"
+        ],
+        fit: "مناسب برای: فاز پایلوت و پوشش اولیه ۱۰ تا ۲۰ بیمارستان"
+      },
+      {
+        label: "سطح ۲ • متعادل و توصیه‌شده",
+        title: "سرور ابری قدرتمند با پایداری بالا",
+        monthly: "۶.۵ تا ۱۵ میلیون تومان",
+        yearly: "۷۸ تا ۱۸۰ میلیون تومان",
+        unitMonthly: "در ماه (اجاره ابری)",
+        unitYearly: "در سال (اجاره ابری)",
+        recommended: true,
+        features: [
+          "۸ تا ۱۶ هسته پردازشی و ۱۶ تا ۳۲ گیگابایت رم",
+          "۱۵۰ تا ۳۰۰ گیگابایت حافظه پرسرعت NVMe",
+          "سرعت بالای گزارش‌گیری و آنالیز چندساله ABC-VED",
+          "قابلیت ارتقای آنی منابع بدون قطعی سرویس"
+        ],
+        fit: "مناسب برای: مقیاس استانی و پوشش ۵۰ تا ۱۵۰ بیمارستان"
+      },
+      {
+        label: "سطح ۳ • سازمانی اختصاصی",
+        title: "سرور اختصاصی (Bare-Metal ایران)",
+        monthly: "۱۸ تا ۷۵ میلیون تومان",
+        yearly: "۲۱۶ تا ۹۰۰ میلیون تومان",
+        unitMonthly: "در ماه (بسته به کانفیگ)",
+        unitYearly: "در سال (بسته به کانفیگ)",
+        recommended: false,
+        features: [
+          "سخت‌افزار ۱۰۰٪ اختصاصی (۱۶ تا ۴۰ هسته Xeon)",
+          "۶۴ تا ۱۲۸ گیگابایت رم DDR4 ECC و دیسک‌های RAID NVMe",
+          "بالاترین سطح ایزولاسیون امنیتی در دیتاسنتر Tier III ایران",
+          "مناسب پردازش سنگین و تجمیع همزمان صدها مرکز درمانی"
+        ],
+        fit: "مناسب برای: مقیاس ملی و سطح کلان معاونت غذا و دارو"
+      },
+      {
+        label: "سطح ۴ • خرید سخت‌افزار ملکی",
+        title: "سرور فیزیکی در دیتاسنتر سازمان",
+        monthly: "۵۰۰ تا ۸۳۰ میلیون تومان",
+        yearly: "۵۰۰ تا ۸۳۰ میلیون تومان",
+        unitMonthly: "خرید یک‌باره سخت‌افزار (بدون اجاره ماهانه)",
+        unitYearly: "خرید یک‌باره سخت‌افزار (سرمایه‌ای - CapEx)",
+        recommended: false,
+        features: [
+          "مانند HPE ProLiant DL380 G10 دو پردازنده Xeon Gold و ۱۲۸GB رم",
+          "مالکیت کامل فیزیکی و استقرار درون اتاق سرور امن معاونت",
+          "کانفیگ‌های پایه استوک از ۱۳۰ میلیون تومان نیز در بازار موجود است",
+          "صرفه‌جویی بلندمدت در هزینه‌های اجاره دیتاسنتر خارجی"
+        ],
+        fit: "مناسب برای: سازمان‌های دارای اتاق سرور و تیم نگهداری داخلی"
+      }
+    ];
+
+    const pricingGrid = document.getElementById('pricingGrid');
+    const billingBtns = document.querySelectorAll('#billingToggle button');
+
+    function renderPricing(period) {
+      billingBtns.forEach(b => b.classList.toggle('active', b.dataset.period === period));
+      pricingGrid.innerHTML = pricingTiers.map(t => `
+        <div class="price-card ${t.recommended ? 'recommended' : ''}">
+          ${t.recommended ? '<span class="rec-badge">پیشنهاد بهینه</span>' : ''}
+          <div>
+            <div class="tier-label">${t.label}</div>
+            <h3>${t.title}</h3>
+            <div class="price-amount">
+              ${period === 'monthly' ? t.monthly : t.yearly}
+              <small>${period === 'monthly' ? t.unitMonthly : t.unitYearly}</small>
+            </div>
+            <ul class="price-features">
+              ${t.features.map(f => `<li>${f}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="tier-fit">${t.fit}</div>
+        </div>
+      `).join('');
+    }
+
+    billingBtns.forEach(b => b.addEventListener('click', () => renderPricing(b.dataset.period)));
+    renderPricing('monthly');
+  </script>
+</body>
+</html>
